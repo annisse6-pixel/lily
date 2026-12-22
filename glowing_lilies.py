@@ -660,6 +660,7 @@ class Scene:
 
 
 # --- Painter versi web: numpy + Pillow, tanpa pygame ---
+import io
 import time
 from PIL import Image, ImageDraw, ImageFont
 
@@ -734,7 +735,7 @@ class PainterWeb:
     def _hud(self, gambar, bloom, glow, letters):
         d = ImageDraw.Draw(gambar)
         margin = round(HUD_MARGIN * self.k)
-        line = round(self.hud_font.size * 1.25)
+        line = round(getattr(self.hud_font, "size", 16) * 1.25)
         lines = ((USERNAME, HUD_COLOR),
                  (f"bloom {bloom:4.0%}   glow {glow:4.0%}", HUD_DIM),
                  (f"letters {letters:,}", HUD_DIM))
@@ -748,13 +749,15 @@ def main_web():
     st.set_page_config(page_title=USERNAME, layout="centered")
     st.markdown("<style>.stApp{background:#040203} header{display:none}</style>",
                 unsafe_allow_html=True)
-    painter = PainterWeb(540, 960)
+    painter = PainterWeb(360, 640)
     tempat = st.empty()
     mulai = time.time()
     while True:
         detik = (time.time() - mulai) % (INTRO_SECONDS + LOOP_SECONDS)
-        tempat.image(painter.draw(detik), use_container_width=True)
-        time.sleep(1 / 15)
+        buf = io.BytesIO()
+        painter.draw(detik).save(buf, "JPEG", quality=80)
+        tempat.image(buf.getvalue())
+        time.sleep(1 / 12)
 
 if __name__ == "__main__":
     main_web()
