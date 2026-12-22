@@ -876,18 +876,15 @@ def run_export(width: int, height: int, mode: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Duman içinde camdan ışıyan pembe lilyumlar")
-    parser.add_argument("--scale", type=float, default=None, help="tuval ölçeği (2 = 4K); kosong = pas layar")
+    parser.add_argument("--scale", type=float, default=VIDEO_SCALE, help="tuval ölçeği (2 = 4K)")
     parser.add_argument("--export", choices=tuple(Exporter.MODES), help="tam döngüyü kaydet ve çık")
     args = parser.parse_args()
-    os.environ.setdefault("SDL_WINDOWS_DPI_AWARENESS", "permonitorv2")
-    pygame.init()
-    if args.scale is None:
-        # pas di layar (termasuk tampilan mobile/portrait): muat tinggi & lebar layar
-        info = pygame.display.Info()
-        args.scale = min((info.current_w - 24) / WIDTH, (info.current_h - 70) / HEIGHT)
     if not 0.2 <= args.scale <= 4.0:
         parser.error("--scale 0.2 ile 4 arasında olmalı")
     width, height = (2 * round(v * args.scale / 2) for v in (WIDTH, HEIGHT))
+
+    os.environ.setdefault("SDL_WINDOWS_DPI_AWARENESS", "permonitorv2")
+    pygame.init()
     try:
         if args.export:
             run_export(width, height, args.export)
