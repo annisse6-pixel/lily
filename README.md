@@ -2,15 +2,13 @@
 
 Animasi bunga lily pink mekar perlahan dengan tulisan "for u aul".
 
-## Di Streamlit Cloud
-Main file: `streamlit_app.py` (memutar `lily-for-u-aul.mp4`).
-Streamlit Cloud tidak bisa menjalankan pygame, jadi versi webnya video.
+## Online (GitHub Pages)
+`index.html` — animasi JavaScript, jalan langsung di browser, pas layar HP.
+https://annisse6-pixel.github.io/lily/
 
 ## Di komputer (Windows)
 ```
-pip install pygame numpy pillow
-python glowing_lilies.py
+pip install pygame numpy
+python glowing_lilies_pygame.py
 ```
-atau klik dua kali `JALANKAN-LILY.bat`. Ukuran jendela otomatis pas layar.
-
-Kode lain: `buket_lily.py` dan `buket_papatya.py` (bucket bunga dari pigmen huruf).
+atau klik dua kali `JALANKAN-LILY.bat`.
